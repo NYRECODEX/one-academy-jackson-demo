@@ -45,7 +45,10 @@
   $("#address").textContent = S.address;
   function external(a, url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
   all("[data-wa]").forEach(function (a) {
-    external(a, "https://wa.me/" + S.whatsapp + "?text=" + encodeURIComponent(a.dataset.wa || S.trialMessage));
+    var msg = encodeURIComponent(a.dataset.wa || S.trialMessage);
+    if (S.useWhatsApp) external(a, "https://wa.me/" + S.whatsapp + "?text=" + msg);
+    else if (a.hasAttribute("data-wa-only")) a.remove();
+    else a.href = "sms:+" + S.whatsapp + "?&body=" + msg;
   });
   all("[data-maps]").forEach(function (a) {
     external(a, "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(S.mapsDestination));

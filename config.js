@@ -6,6 +6,7 @@ window.SITE = {
 
   /* ---------- 1. TELEFONE E CONTATO ---------- */
   whatsapp: "17407075493",            // só números, com o 1 dos EUA na frente
+  useWhatsApp: false,                 // true só quando a academia confirmar que o número tem WhatsApp; com false, os botões abrem SMS
   phoneDisplay: "(740) 707-5493",     // como aparece escrito no site
   instagram: "oneacademyjackson",     // sem o @
   trialMessage: "Hi! I'd like to book my free trial class at One Academy Jackson.",
@@ -47,7 +48,7 @@ window.SITE = {
 
   /* ---------- 4. PLANOS E PREÇOS (exemplos) ----------
      highlight: true  =  plano em destaque */
-  plansNote: "Sample prices for this demo.",
+  plansNote: "Sample prices for this demo. The free trial class is a sample offer until the gym confirms it.",
   plans: [
     {
       name: "Two a week",
